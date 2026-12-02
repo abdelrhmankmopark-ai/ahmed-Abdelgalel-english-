@@ -50,3 +50,62 @@ body.welcome-active .site-header,body.welcome-active main,body.welcome-active fo
 @media(min-width:700px){.welcome-screen{grid-template-rows:1fr;grid-template-columns:1fr 1fr}.welcome-burgundy{grid-column:2;grid-row:1}.welcome-white{grid-column:1;grid-row:1;justify-content:center;padding:35px}.welcome-white h2{font-size:76px}.welcome-burgundy h1{font-size:100px}}
 @media(max-height:650px){.welcome-screen{grid-template-rows:48% 52%}.welcome-white{padding-top:12px}.welcome-white h2{font-size:40px}.welcome-white>p{margin:4px 0 10px}.welcome-btn{min-height:43px}.guest-link{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){.welcome-screen *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+
+
+/* Approved welcome concept 03 — editorial education arch */
+:root{--burgundy:#65102f;--burgundy-deep:#39091d;--burgundy-bright:#8d1744;--burgundy-soft:#b85b7c}
+body.welcome-active{overflow:hidden;background:var(--burgundy-deep)}
+body.welcome-active .site-header,body.welcome-active main,body.welcome-active footer{display:none}
+.welcome-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;min-height:100svh;padding:18px;background:radial-gradient(ellipse at 50% 0%,#8b1745 0%,#5b0d2b 48%,#350818 100%);overflow:auto;font-family:"Cairo",Tahoma,sans-serif}
+.welcome-frame{position:relative;width:min(100%,510px);min-height:min(780px,calc(100svh - 36px));display:flex;align-items:stretch;justify-content:center;padding:62px 16px 18px;isolation:isolate}
+.welcome-frame:before{content:"";position:absolute;inset:0 0 0;border:1px solid #ffffff20;border-radius:48% 48% 28px 28px / 16% 16% 28px 28px;background:linear-gradient(180deg,#fff 0%,#fff 78%,#f9edf2 100%);box-shadow:0 28px 70px #17020d66;z-index:-1}
+.welcome-frame:after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:210px;height:105px;border-radius:0 0 110px 110px;background:linear-gradient(135deg,#9b1c4c,#510a27);z-index:-1;opacity:.98}
+.welcome-arch{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px 10px}
+.welcome-cap{font-size:58px;line-height:1;margin:5px 0 18px;filter:drop-shadow(0 9px 10px #641d3524);animation:capFloat 3s ease-in-out infinite}
+.welcome-copy{width:100%}
+.welcome-kicker{display:block;font:700 8px Arial,sans-serif;letter-spacing:2px;color:#a66a7e;margin-bottom:8px}
+.welcome-copy h1{margin:0;color:var(--burgundy);font-size:clamp(54px,13vw,78px);line-height:1.15;font-weight:900;letter-spacing:-2px;animation:welcomeRise .8s .12s both}
+.welcome-copy h2{font-family:Georgia,"Times New Roman",serif;color:#280b18;font-size:clamp(38px,9vw,54px);line-height:1.05;margin:2px 0 12px;font-weight:700;letter-spacing:-1px;animation:welcomeRise .8s .25s both}
+.welcome-copy p{color:#6d4655;font-size:13px;font-weight:600;margin:0 auto;line-height:1.8}
+.welcome-book{position:relative;margin:18px auto 16px;width:180px;height:112px;display:grid;place-items:center}
+.welcome-book span{font-size:76px;filter:drop-shadow(0 10px 9px #641d3522);animation:bookGlow 3.5s ease-in-out infinite}
+.welcome-book i{position:absolute;right:18px;top:1px;color:#a52d59;font-size:23px;font-style:normal}
+.welcome-actions{display:flex;flex-direction:column;gap:12px;width:min(100%,310px);margin:0 auto}
+.welcome-btn{display:flex;align-items:center;justify-content:center;gap:14px;min-height:53px;width:100%;border-radius:999px;padding:10px 20px;font:800 15px "Cairo",sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.welcome-btn b{font:700 21px Arial,sans-serif}
+.welcome-btn:active{transform:scale(.98)}
+.welcome-signup{background:linear-gradient(100deg,#8e1744,#570c2b);color:#fff;border:1px solid #8e1744;box-shadow:0 10px 22px #641d3530}
+.welcome-login{background:#fff;color:var(--burgundy);border:1.6px solid var(--burgundy);box-shadow:0 5px 13px #641d3510}
+.welcome-btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px #641d3525}
+.welcome-tagline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;color:#5f3546;font-size:11px;font-weight:700}
+.welcome-tagline span{height:1px;width:30px;background:#b86c86}
+.welcome-stars{position:absolute;inset:0;pointer-events:none;color:#f5dce6;z-index:2}
+.welcome-stars span{position:absolute;opacity:.8}
+.welcome-stars span:nth-child(1){top:16%;right:7%;font-size:22px}
+.welcome-stars span:nth-child(2){top:31%;left:5%;font-size:26px;color:#d8a2b5}
+.welcome-stars span:nth-child(3){bottom:17%;right:8%;font-size:18px}
+.welcome-stars span:nth-child(4){top:55%;right:3%;font-size:36px}
+.welcome-stars span:nth-child(5){bottom:31%;left:7%;font-size:22px}
+.guest-link{margin-top:13px;background:none;border:0;color:#98717f;text-decoration:underline;text-underline-offset:4px;font:500 10px "Cairo";cursor:pointer}
+.welcome-auth{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:18px}
+.welcome-auth.open{display:flex}
+.auth-backdrop{position:absolute;inset:0;background:#241019c9;backdrop-filter:blur(6px)}
+.auth-card{position:relative;width:min(100%,410px);max-height:90svh;overflow:auto;background:#fff;border-radius:22px;padding:30px 25px 24px;box-shadow:0 24px 80px #21081355;animation:authPop .35s ease both}
+.auth-close{position:absolute;top:14px;left:15px;width:34px;height:34px;border:0;border-radius:50%;background:#f6edf0;color:var(--burgundy);font-size:23px;cursor:pointer}
+.auth-overline{font:700 9px Arial,sans-serif;letter-spacing:2px;color:#a16a7e}
+.auth-card h2{font-size:25px;color:var(--burgundy);margin:5px 0}
+.auth-card>p{font-size:12px;color:#826f77;margin:0 0 18px}
+.auth-card form{display:flex;flex-direction:column;gap:7px}
+.auth-card label{font-size:12px;font-weight:700;color:#533542;margin-top:6px}
+.auth-card input{width:100%;height:45px;border:1px solid #eadde2;border-radius:10px;padding:0 13px;font:13px "Cairo";outline:none}
+.auth-card input:focus{border-color:var(--burgundy-soft);box-shadow:0 0 0 3px #641d3510}
+.auth-submit{height:47px;margin-top:12px;border:0;border-radius:10px;background:var(--burgundy);color:#fff;font:700 14px "Cairo";cursor:pointer}
+.auth-notice{padding:10px 12px!important;margin:12px 0!important;background:#faf4f6;border-radius:9px;font-size:10px!important;line-height:1.8}
+.auth-switch{display:block;margin:0 auto;border:0;background:none;color:var(--burgundy);font:600 11px "Cairo";cursor:pointer}
+@keyframes welcomeRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes capFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes bookGlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes authPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(min-width:700px){.welcome-frame{min-height:min(800px,calc(100svh - 50px));width:min(100%,540px);padding-top:70px}.welcome-cap{font-size:66px;margin-bottom:22px}.welcome-book{margin:22px auto 20px;width:190px;height:125px}.welcome-actions{width:330px}.welcome-copy p{font-size:14px}}
+@media(max-height:720px){.welcome-screen{padding:10px}.welcome-frame{min-height:calc(100svh - 20px);padding:42px 12px 10px}.welcome-cap{font-size:43px;margin:0 0 9px}.welcome-copy h1{font-size:48px}.welcome-copy h2{font-size:36px;margin-bottom:6px}.welcome-book{height:70px;margin:8px auto}.welcome-book span{font-size:55px}.welcome-actions{gap:8px}.welcome-btn{min-height:45px}.welcome-tagline{margin-top:10px}.guest-link{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){.welcome-screen *{animation:none!important;transition:none!important}}
