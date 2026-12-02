@@ -65,3 +65,45 @@ $("#startQuiz").addEventListener("click", () => {
     localStorage.setItem("englishPlatformLastQuiz", JSON.stringify({score,total:questions.length,date:new Date().toISOString()}));
   });
 });
+
+// Welcome screen and account entry UI
+const welcomeScreen = $("#welcomeScreen");
+const welcomeAuth = $("#welcomeAuth");
+const authForm = $("#welcomeAuthForm");
+let authMode = "signup";
+function showAuth(mode){
+  authMode = mode;
+  const signup = mode === "signup";
+  $("#authTitle").textContent = signup ? "إنشاء حساب" : "تسجيل الدخول";
+  $("#authSubmit").textContent = signup ? "إنشاء حساب" : "تسجيل الدخول";
+  $("#authNameLabel").hidden = !signup;
+  $("#authName").hidden = !signup;
+  $("#authName").required = signup;
+  $("#authName").disabled = !signup;
+  $("#authPassword").autocomplete = signup ? "new-password" : "current-password";
+  $("#authDescription").textContent = signup ? "ابدأ رحلتك التعليمية مع منصة المستر أحمد عبدالجليل." : "سجّل الدخول لمتابعة رحلتك التعليمية.";
+  $("#switchAuth").textContent = signup ? "لديك حساب بالفعل؟ تسجيل الدخول" : "ليس لديك حساب؟ إنشاء حساب";
+  $("#authNotice").textContent = "واجهة الحسابات جاهزة، لكن إنشاء الحسابات وتسجيل الدخول لن يعملا فعليًا قبل ربط خدمة مصادقة آمنة.";
+  authForm.reset();
+  welcomeAuth.classList.add("open");
+  welcomeAuth.setAttribute("aria-hidden","false");
+  setTimeout(()=>$("#authEmail").focus(),50);
+}
+function closeAuth(){
+  welcomeAuth.classList.remove("open");
+  welcomeAuth.setAttribute("aria-hidden","true");
+}
+$("#openSignup").addEventListener("click",()=>showAuth("signup"));
+$("#openLogin").addEventListener("click",()=>showAuth("login"));
+$("#switchAuth").addEventListener("click",()=>showAuth(authMode==="signup"?"login":"signup"));
+$("#closeAuth").addEventListener("click",closeAuth);
+$("#closeAuthBackdrop").addEventListener("click",closeAuth);
+$("#enterAsGuest").addEventListener("click",()=>{
+  document.body.classList.remove("welcome-active");
+  welcomeScreen.remove();
+});
+authForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  $("#authNotice").textContent = "لم يتم إرسال أي بيانات. يلزم ربط Firebase Authentication أو خدمة مصادقة آمنة لتفعيل الحسابات.";
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeAuth();});
