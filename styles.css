@@ -33,3 +33,16 @@ body{background:#f5f3f4;color:#24151b}
 .grade-option{background:#fff;border-color:#e8dfe3;border-radius:10px;box-shadow:none}.grade-option>span{background:#f2e5eb;color:#68142f}.grade-option strong{color:#68142f}.grade-option:hover{border-color:#c6a1b2;box-shadow:none}.grade-option.selected{background:#68142f;border-color:#68142f;box-shadow:none}.grade-option.selected>span{background:#fff;color:#68142f}
 .grade-message{background:#f0e5ea;color:#754056;border-radius:8px}.site-footer{background:#fff;border-color:#e8dfe3}
 @media(max-width:650px){.hero{padding-top:38px;padding-bottom:28px}.quick-features{margin-top:14px}.class-card.prep,.class-card.secondary{background:linear-gradient(115deg,#fff,#fbf5f8)}}
+
+/* Grade cards: clearer individual identities */
+.grade-grid{gap:16px}
+.grade-option{min-height:150px;padding:20px 18px;background:#fff;border:1px solid #e4d5dc;box-shadow:0 5px 16px #42101f08}
+.grade-option:nth-child(2),.grade-option:nth-child(5){background:linear-gradient(145deg,#fff,#f8edf2)}
+.grade-option:nth-child(3),.grade-option:nth-child(6){background:linear-gradient(145deg,#fff,#f3e7ec)}
+.grade-option>span{background:#68142f;color:#fff}
+.grade-option strong{font-size:14px}
+.grade-option small{font-size:10px}
+.grade-option:hover{transform:translateY(-5px);box-shadow:0 12px 24px #68142f12;border-color:#b98b9f}
+.grade-option.selected{background:linear-gradient(135deg,#42101f,#68142f);border-color:#42101f;box-shadow:0 10px 24px #68142f22}
+.grade-message{border:1px solid #e5d2dc;background:#fff;padding:15px 18px}
+@media(max-width:650px){.grade-option{min-height:130px;padding:15px}}
