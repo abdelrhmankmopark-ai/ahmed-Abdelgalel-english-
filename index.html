@@ -65,13 +65,24 @@
   <section class="classes-section" id="classes">
     <div class="section-heading"><div><span class="section-kicker">YOUR LEARNING JOURNEY</span><h2>اختار صفك الدراسي</h2><p>هنساعدك توصل للمحتوى المناسب لمرحلتك.</p></div><span class="heading-decoration">✦</span></div>
     <div class="class-grid">
-      <a class="class-card prep" href="#coming-soon"><span class="class-icon">🎓</span><span class="class-label">PREPARATORY</span><h3>المرحلة الإعدادية</h3><p>محتوى مناسب لطلاب الصفوف الإعدادية.</p><span class="class-link">استكشف المرحلة <b>←</b></span></a>
-      <a class="class-card secondary" href="#coming-soon"><span class="class-icon">📖</span><span class="class-label">SECONDARY</span><h3>المرحلة الثانوية</h3><p>دروس وتدريبات تساعدك تستعد بثقة.</p><span class="class-link">استكشف المرحلة <b>←</b></span></a>
+      <a class="class-card prep" href="#grade-picker"><span class="class-icon">🎓</span><span class="class-label">PREPARATORY</span><h3>المرحلة الإعدادية</h3><p>محتوى مناسب لطلاب الصفوف الإعدادية.</p><span class="class-link">استكشف المرحلة <b>←</b></span></a>
+      <a class="class-card secondary" href="#grade-picker"><span class="class-icon">📖</span><span class="class-label">SECONDARY</span><h3>المرحلة الثانوية</h3><p>دروس وتدريبات تساعدك تستعد بثقة.</p><span class="class-link">استكشف المرحلة <b>←</b></span></a>
     </div>
   </section>
 
   <section class="about-strip" id="about"><div class="about-icon">💡</div><div><span class="section-kicker">ABOUT THE PLATFORM</span><h2>التعلّم بطريقة أسهل وأذكى</h2><p>مع المستر أحمد عبدالجليل، كل خطوة في تعلّم الإنجليزية ليها هدف.</p></div><a href="#classes" class="about-link">ابدأ من هنا <span>←</span></a></section>
-  <section class="coming-note" id="coming-soon"><span>✨</span><p>الأقسام التعليمية هتتجهز تدريجيًا. دي الواجهة الرئيسية كبداية للمشروع.</p></section>
+  <section class="grade-picker" id="grade-picker">
+    <div class="section-heading"><div><span class="section-kicker">CHOOSE YOUR GRADE</span><h2>حدد الصف الدراسي</h2><p>اختار صفك علشان نجهز لك المحتوى المناسب.</p></div><span class="heading-decoration">📘</span></div>
+    <div class="grade-grid">
+      <button class="grade-option" data-grade="الصف الأول الإعدادي"><span>01</span><strong>الأول الإعدادي</strong><small>Preparatory 1</small></button>
+      <button class="grade-option" data-grade="الصف الثاني الإعدادي"><span>02</span><strong>الثاني الإعدادي</strong><small>Preparatory 2</small></button>
+      <button class="grade-option" data-grade="الصف الثالث الإعدادي"><span>03</span><strong>الثالث الإعدادي</strong><small>Preparatory 3</small></button>
+      <button class="grade-option" data-grade="الصف الأول الثانوي"><span>01</span><strong>الأول الثانوي</strong><small>Secondary 1</small></button>
+      <button class="grade-option" data-grade="الصف الثاني الثانوي"><span>02</span><strong>الثاني الثانوي</strong><small>Secondary 2</small></button>
+      <button class="grade-option" data-grade="الصف الثالث الثانوي"><span>03</span><strong>الثالث الثانوي</strong><small>Secondary 3</small></button>
+    </div>
+    <p class="grade-message" id="gradeMessage" role="status">اختار صفك الدراسي من البطاقات بالأعلى.</p>
+  </section>
 </main>
 
 <footer class="site-footer"><a class="footer-brand" href="#home">English <span>With Ahmed AbdelGaleel</span></a><p>منصة المستر أحمد عبدالجليل لتعلّم اللغة الإنجليزية</p><small>© 2026 جميع الحقوق محفوظة</small></footer>
@@ -82,7 +93,7 @@
     const opened = mainNav.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(opened));
   });
-  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  document.querySelectorAll('.grade-option').forEach(button => button.addEventListener('click', () => {\n    const message = document.getElementById('gradeMessage');\n    message.textContent = 'تم اختيار ' + button.dataset.grade + ' — هنجهز صفحة الدروس والامتحانات للصف ده في الخطوة القادمة.';\n    document.querySelectorAll('.grade-option').forEach(item => item.classList.remove('selected'));\n    button.classList.add('selected');\n  }));\n  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     mainNav.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
   }));
