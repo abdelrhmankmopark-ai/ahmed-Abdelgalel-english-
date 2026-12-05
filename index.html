@@ -93,14 +93,35 @@
     const opened = mainNav.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(opened));
   });
+  const gradePicker = document.getElementById('grade-picker');
+  const learningPortal = document.getElementById('learningPortal');
+  const portalGradeTitle = document.getElementById('portalGradeTitle');
+  const portalContent = document.getElementById('portalContent');
+  const portalBack = document.getElementById('portalBack');
+  const gradeNames = ['الصف الأول الإعدادي','الصف الثاني الإعدادي','الصف الثالث الإعدادي','الصف الأول الثانوي','الصف الثاني الثانوي','الصف الثالث الثانوي'];
+  const portalViews = {
+    lessons: {title:'مكتبة الدروس',intro:'اختار الوحدة أو الدرس اللي حابب تذاكره.',items:[['Unit 1','Vocabulary & Grammar','شرح الكلمات والقواعد الأساسية'],['Unit 2','Reading & Writing','تدريبات القراءة والكتابة'],['Unit 3','Language Practice','تطبيقات على المنهج'],['Unit 4','Skills & Review','تطوير المهارات ومراجعة']]},
+    exams: {title:'الامتحانات والتدريبات',intro:'تدريبات منظمة لمراجعة فهمك.',items:[['تدريب قصير','Quick Practice','أسئلة على الدروس'],['امتحان الوحدة','Unit Test','اختبر فهمك للوحدة'],['امتحان شامل','Comprehensive Test','مراجعة عامة على الصف']]},
+    revision: {title:'المراجعة النهائية',intro:'خطط مراجعة تساعدك تجمع أهم النقاط.',items:[['مراجعة الكلمات','Vocabulary Review','أهم الكلمات والتعبيرات'],['مراجعة القواعد','Grammar Review','القواعد الأساسية'],['مراجعة شاملة','Final Revision','مراجعة مجمعة']]},
+    resources: {title:'الملفات والمصادر',intro:'مكان مخصص لملفات المدرس وروابط المحتوى.',items:[['ملخصات الدروس','Lesson Notes','ملخصات قابلة للعرض عند إضافتها'],['ملفات PDF','PDF Materials','ملفات المنهج والمراجعة'],['روابط مفيدة','Useful Links','مصادر تعليمية إضافية']]}
+  };
+  function renderPortal(view='lessons') {
+    const data=portalViews[view];
+    portalContent.innerHTML='<div class="portal-content-heading"><h3>'+data.title+'</h3><p>'+data.intro+'</p></div><div class="portal-item-grid">'+data.items.map((item,index)=>'<article class="portal-item"><span class="portal-item-number">'+String(index+1).padStart(2,'0')+'</span><div><small>'+item[0]+'</small><h4>'+item[1]+'</h4><p>'+item[2]+'</p></div><span class="portal-item-status">المحتوى قيد التجهيز</span></article>').join('')+'</div><p class="portal-note">📌 المحتوى التفصيلي والامتحانات الفعلية هيتم إضافتها من المدرس. دي واجهة منظمة وجاهزة لاستقبال المحتوى.</p>';
+    document.querySelectorAll('.portal-tab').forEach(tab=>{tab.classList.toggle('active',tab.dataset.view===view);tab.setAttribute('aria-selected',String(tab.dataset.view===view));});
+  }
   document.querySelectorAll('.grade-option').forEach(button => {
     button.addEventListener('click', () => {
-      const message = document.getElementById('gradeMessage');
-      message.textContent = 'تم اختيار ' + button.dataset.grade + ' — هنجهز صفحة الدروس والامتحانات للصف ده في الخطوة القادمة.';
       document.querySelectorAll('.grade-option').forEach(item => item.classList.remove('selected'));
       button.classList.add('selected');
+      portalGradeTitle.textContent=button.dataset.grade;
+      learningPortal.hidden=false;
+      renderPortal('lessons');
+      learningPortal.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
+  document.querySelectorAll('.portal-tab').forEach(tab=>tab.addEventListener('click',()=>renderPortal(tab.dataset.view)));
+  portalBack.addEventListener('click',()=>{learningPortal.hidden=true;gradePicker.scrollIntoView({behavior:'smooth',block:'start'});});
   mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     mainNav.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
