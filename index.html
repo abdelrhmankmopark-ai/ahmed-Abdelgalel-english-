@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#64132f">
-  <meta name="description" content="منصة المستر أحمد عبدالجليل لتعلّم اللغة الإنجليزية.">
+  <meta name="description" content="منصة المستر أحمد عبدالجليل لتعلّم اللغة الإنجليزية للمرحلتين الإعدادية والثانوية.">
   <title>منصة المستر أحمد عبدالجليل | English</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,71 +12,80 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="welcome-page">
-    <div class="ambient ambient--one" aria-hidden="true"></div>
-    <div class="ambient ambient--two" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="الرئيسية">
+    <span class="brand-mark">🎓</span>
+    <span class="brand-copy"><strong>English</strong><small>With Ahmed AbdelGaleel</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a class="active" href="#home">الرئيسية</a>
+    <a href="#features">المميزات</a>
+    <a href="#classes">المراحل</a>
+    <a href="#about">من نحن</a>
+  </nav>
+  <a class="header-cta" href="#classes">ابدأ رحلتك <span>←</span></a>
+</header>
 
-    <section class="welcome-card" aria-labelledby="welcome-title">
-      <div class="card-ornament card-ornament--top" aria-hidden="true"></div>
-      <div class="card-ornament card-ornament--bottom" aria-hidden="true"></div>
-
-      <div class="welcome-content">
-        <div class="brand-label">
-          <span class="brand-label__line"></span>
-          <span>AHMED ABDELGALIL</span>
-          <span class="brand-label__line"></span>
-        </div>
-
-        <div class="graduation-mark" aria-hidden="true">
-          <span class="graduation-mark__spark graduation-mark__spark--left">✦</span>
-          <span class="graduation-mark__cap">🎓</span>
-          <span class="graduation-mark__spark graduation-mark__spark--right">✧</span>
-        </div>
-
-        <div class="greeting" id="welcome-title">
-          <h1 class="greeting__arabic">أهلاً</h1>
-          <p class="greeting__english" lang="en">Hello<span>.</span></p>
-        </div>
-
-        <p class="welcome-description">
-          مرحباً بك في منصة المستر أحمد عبدالجليل
-          <span>ابدأ رحلتك في تعلّم اللغة الإنجليزية بثقة.</span>
-        </p>
-
-        <div class="book-illustration" aria-hidden="true">
-          <svg class="book-illustration__svg" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M130 39C104 20 68 18 27 31V116C68 103 104 106 130 126V39Z" fill="#FFFDFE" stroke="#8E3656" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M130 39C156 20 192 18 233 31V116C192 103 156 106 130 126V39Z" fill="#F8EAF0" stroke="#8E3656" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M130 39V126" stroke="#8E3656" stroke-width="3" stroke-linecap="round"/>
-            <path d="M47 52C72 46 94 49 111 59M47 69C72 63 94 66 111 76M47 86C72 80 94 83 111 93" stroke="#C99AAE" stroke-width="3" stroke-linecap="round"/>
-            <path d="M149 59C166 49 188 46 213 52M149 76C166 66 188 63 213 69M149 93C166 83 188 80 213 86" stroke="#C99AAE" stroke-width="3" stroke-linecap="round"/>
-            <path d="M118 28L130 17L142 28" stroke="#B77A91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M130 12L137 19L130 26L123 19L130 12Z" fill="#B77A91"/>
-          </svg>
-          <span class="book-illustration__star book-illustration__star--one">✦</span>
-          <span class="book-illustration__star book-illustration__star--two">✧</span>
-        </div>
-
-        <div class="welcome-actions" aria-label="خيارات الدخول">
-          <button class="action-button action-button--primary" type="button">
-            <span>إنشاء حساب</span>
-            <span class="action-button__icon" aria-hidden="true">＋</span>
-          </button>
-          <button class="action-button action-button--secondary" type="button">
-            <span>تسجيل الدخول</span>
-            <span class="action-button__icon" aria-hidden="true">↗</span>
-          </button>
-        </div>
-
-        <div class="welcome-footer">
-          <span class="welcome-footer__rule"></span>
-          <span>معاً نحو مستقبل أفضل</span>
-          <span class="welcome-footer__rule"></span>
-        </div>
+<main id="home">
+  <section class="hero">
+    <div class="hero-bg-shape" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> منصة تعليمية متكاملة للإنجليزية</span>
+      <h1>اتعلّم الإنجليزية<br><span>بثقة وحقق النجاح</span></h1>
+      <p class="hero-lead">منصة المستر أحمد عبدالجليل — شرح مبسّط، تدريب مستمر، وامتحانات تساعدك تطوّر مستواك خطوة بخطوة.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#classes">ابدأ التعلّم الآن <span>←</span></a>
+        <a class="button button-light" href="#features">اكتشف المنصة</a>
       </div>
-    </section>
+      <div class="hero-proof">
+        <div class="proof-icon">📘</div><div><strong>تعلّم • تدرب • تفوق</strong><small>رحلتك في الإنجليزية تبدأ من هنا</small></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="رسم تعليمي للغة الإنجليزية">
+      <div class="visual-halo"></div>
+      <div class="teacher-card">
+        <div class="teacher-top"><span class="teacher-badge">ENGLISH</span><span class="teacher-stars">✦ ✦ ✦</span></div>
+        <div class="book-stack"><div class="book book-back">GRAMMAR</div><div class="book book-mid">VOCABULARY</div><div class="book book-front">ENGLISH<br><small>LEARN & GROW</small></div></div>
+        <div class="cap-icon">🎓</div>
+        <div class="floating-note note-one"><span>✍️</span> شرح مبسّط</div>
+        <div class="floating-note note-two"><span>🏆</span> طريقك للتفوق</div>
+      </div>
+      <span class="visual-spark spark-one">✦</span><span class="visual-spark spark-two">✧</span>
+    </div>
+  </section>
 
-    <p class="page-caption" lang="en">LEARN • PRACTICE • SUCCEED</p>
-  </main>
+  <section class="quick-features" id="features" aria-label="مميزات المنصة">
+    <article class="quick-card"><div class="quick-icon icon-purple">📚</div><div><h3>دروس شاملة</h3><p>شرح واضح ومبسّط</p></div></article>
+    <article class="quick-card"><div class="quick-icon icon-pink">📝</div><div><h3>امتحانات تفاعلية</h3><p>اختبر فهمك باستمرار</p></div></article>
+    <article class="quick-card"><div class="quick-icon icon-blue">📈</div><div><h3>تطوير مستواك</h3><p>تابع تقدّمك الدراسي</p></div></article>
+    <article class="quick-card"><div class="quick-icon icon-green">🔔</div><div><h3>أخبار المنصة</h3><p>تابع الجديد أولاً بأول</p></div></article>
+  </section>
+
+  <section class="classes-section" id="classes">
+    <div class="section-heading"><div><span class="section-kicker">YOUR LEARNING JOURNEY</span><h2>اختار صفك الدراسي</h2><p>هنساعدك توصل للمحتوى المناسب لمرحلتك.</p></div><span class="heading-decoration">✦</span></div>
+    <div class="class-grid">
+      <a class="class-card prep" href="#coming-soon"><span class="class-icon">🎓</span><span class="class-label">PREPARATORY</span><h3>المرحلة الإعدادية</h3><p>محتوى مناسب لطلاب الصفوف الإعدادية.</p><span class="class-link">استكشف المرحلة <b>←</b></span></a>
+      <a class="class-card secondary" href="#coming-soon"><span class="class-icon">📖</span><span class="class-label">SECONDARY</span><h3>المرحلة الثانوية</h3><p>دروس وتدريبات تساعدك تستعد بثقة.</p><span class="class-link">استكشف المرحلة <b>←</b></span></a>
+    </div>
+  </section>
+
+  <section class="about-strip" id="about"><div class="about-icon">💡</div><div><span class="section-kicker">ABOUT THE PLATFORM</span><h2>التعلّم بطريقة أسهل وأذكى</h2><p>مع المستر أحمد عبدالجليل، كل خطوة في تعلّم الإنجليزية ليها هدف.</p></div><a href="#classes" class="about-link">ابدأ من هنا <span>←</span></a></section>
+  <section class="coming-note" id="coming-soon"><span>✨</span><p>الأقسام التعليمية هتتجهز تدريجيًا. دي الواجهة الرئيسية كبداية للمشروع.</p></section>
+</main>
+
+<footer class="site-footer"><a class="footer-brand" href="#home">English <span>With Ahmed AbdelGaleel</span></a><p>منصة المستر أحمد عبدالجليل لتعلّم اللغة الإنجليزية</p><small>© 2026 جميع الحقوق محفوظة</small></footer>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', () => {
+    const opened = mainNav.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(opened));
+  });
+  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    mainNav.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
 </body>
 </html>
