@@ -83,6 +83,12 @@
     </div>
     <p class="grade-message" id="gradeMessage" role="status">اختار صفك الدراسي من البطاقات بالأعلى.</p>
   </section>
+  <section class="learning-portal" id="learningPortal" hidden>
+    <div class="portal-heading"><div><span class="section-kicker">STUDENT DASHBOARD</span><h2 id="portalGradeTitle">صفك الدراسي</h2><p>كل أدوات التعلّم الخاصة بصفك في مكان واحد.</p></div><button class="portal-back" id="portalBack" type="button">← تغيير الصف</button></div>
+    <div class="portal-tabs" role="tablist" aria-label="محتوى الصف"><button class="portal-tab active" data-view="lessons" type="button">📚 الدروس</button><button class="portal-tab" data-view="exams" type="button">📝 الامتحانات</button><button class="portal-tab" data-view="revision" type="button">🔁 المراجعة</button><button class="portal-tab" data-view="resources" type="button">📎 ملفات ومصادر</button></div>
+    <div class="portal-summary"><div><span>📖</span><strong>مكتبة الصف</strong><small>منظمة حسب الوحدات</small></div><div><span>🎯</span><strong>تدريب مستمر</strong><small>راجع مستواك خطوة بخطوة</small></div><div><span>🏆</span><strong>هدفك التفوق</strong><small>ابدأ بالمحتوى المتاح</small></div></div>
+    <div class="portal-content" id="portalContent" aria-live="polite"></div>
+  </section>
 </main>
 
 <footer class="site-footer"><a class="footer-brand" href="#home">English <span>With Ahmed AbdelGaleel</span></a><p>منصة المستر أحمد عبدالجليل لتعلّم اللغة الإنجليزية</p><small>© 2026 جميع الحقوق محفوظة</small></footer>
