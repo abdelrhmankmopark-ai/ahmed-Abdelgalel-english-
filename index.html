@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <header class="site-header">
@@ -93,7 +93,15 @@
     const opened = mainNav.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(opened));
   });
-  document.querySelectorAll('.grade-option').forEach(button => button.addEventListener('click', () => {\n    const message = document.getElementById('gradeMessage');\n    message.textContent = 'تم اختيار ' + button.dataset.grade + ' — هنجهز صفحة الدروس والامتحانات للصف ده في الخطوة القادمة.';\n    document.querySelectorAll('.grade-option').forEach(item => item.classList.remove('selected'));\n    button.classList.add('selected');\n  }));\n  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  document.querySelectorAll('.grade-option').forEach(button => {
+    button.addEventListener('click', () => {
+      const message = document.getElementById('gradeMessage');
+      message.textContent = 'تم اختيار ' + button.dataset.grade + ' — هنجهز صفحة الدروس والامتحانات للصف ده في الخطوة القادمة.';
+      document.querySelectorAll('.grade-option').forEach(item => item.classList.remove('selected'));
+      button.classList.add('selected');
+    });
+  });
+  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     mainNav.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
   }));
